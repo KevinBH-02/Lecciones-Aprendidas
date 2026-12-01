@@ -1,65 +1,183 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Lecciones Aprendidas</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: #f8fafc;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-            min-height: 100vh;
-        }
-        .header {
-            width: 100%;
-            max-width: 1400px;
-            margin-bottom: 15px;
-        }
-        .header h1 {
-            font-size: 1.4rem;
-            color: #0f172a;
-        }
-        .card {
-            width: 100%;
-            max-width: 1400px;
-            height: 85vh;
-            background: #ffffff;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            overflow: hidden;
-            border: 1px solid #cbd5e1;
-        }
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecciones Aprendidas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ee;--surface:#fff;--ink:#16262b;--muted:#5d6e72;--line:#d5ddda;--teal:#0f6b6b;--teal-soft:#dcefed;--ochre:#b9790f;--ochre-soft:#f7ebd2;--red:#a8432f;--red-soft:#f6e1db;
+--head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'Source Sans 3','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#fff;padding:48px 0 72px}
+header h1{font:700 clamp(2rem,5vw,3.4rem)/1.05 var(--head);letter-spacing:-.02em;max-width:14ch}
+header p{margin-top:14px;max-width:56ch;color:#b9c7c8;font-size:1.05rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:-44px}
+.kpi{background:var(--surface);border-radius:14px;padding:18px 20px;border:1px solid var(--line)}
+.kpi b{display:block;font:700 2.3rem/1 var(--head);color:var(--teal)}
+.kpi span{color:var(--muted);font-size:.95rem}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h2{font:700 1.05rem var(--head);margin-bottom:12px}
+.bar{display:grid;grid-template-columns:110px 1fr 28px;gap:10px;align-items:center;margin:7px 0;font-size:.92rem}
+.bar i{display:block;height:10px;border-radius:6px;background:var(--teal)}
+.bar em{font-style:normal;text-align:right;color:var(--muted)}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filters{display:grid;grid-template-columns:2fr repeat(5,1fr) auto;gap:10px;margin:28px 0 8px}
+.filters input,.filters select,.filters button{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0}
+.filters button{cursor:pointer;font-weight:600}
+.filters button:hover{background:var(--teal-soft)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.count{color:var(--muted);margin:10px 0 14px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:22px;margin-bottom:16px}
+.card.inac{border-left-color:var(--muted)}
+.top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:var(--muted);font-size:.9rem}
+.tag{background:var(--teal-soft);color:var(--teal);border-radius:999px;padding:2px 11px;font-weight:600;font-size:.85rem}
+.tag.o{background:var(--ochre-soft);color:var(--ochre)}
+.tag.g{background:#e6e9e8;color:#46575a}
+.card h3{font:700 1.3rem/1.25 var(--head);margin:10px 0 2px}
+.proj{color:var(--muted);font-size:.95rem}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.col{border-radius:10px;padding:14px 16px;background:#f5f7f6}
+.col h4{font:700 .95rem var(--head);margin-bottom:4px}
+.col.s{background:var(--red-soft)}.col.s h4{color:var(--red)}
+.col.h{background:var(--ochre-soft)}.col.h h4{color:var(--ochre)}
+.col.d{background:var(--teal-soft)}.col.d h4{color:var(--teal)}
+.empty,.notice{padding:36px;text-align:center;color:var(--muted)}
+.notice{background:var(--ochre-soft);color:#6b4608;border-radius:10px;padding:10px 14px;margin-top:20px;text-align:left}
+footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem}
+@media(max-width:900px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.cols{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
+<header><div class="wrap">
+<h1>Lecciones aprendidas</h1>
+<p>Registro de lo que pasó en nuestros proyectos, lo que hicimos y lo que debimos hacer, para no repetir los mismos errores.</p>
+</div></header>
 
-    <div class="header">
-        <h1>Panel de Datos - Registro de Lecciones Aprendidas</h1>
-    </div>
+<main class="wrap">
+<section class="kpis" id="kpis" aria-label="Resumen"></section>
+<section class="bars">
+<div class="panel"><h2>Lecciones por área</h2><div id="chArea"></div></div>
+<div class="panel"><h2>Lecciones por unidad minera</h2><div id="chUM"></div></div>
+</section>
 
-    <div class="card">
-        <iframe 
-            src="https://anddesperu-my.sharepoint.com/:x:/g/personal/kevin_becerra_anddes_com/IQBjiAhX_8JQTJIMpLXQj0WdAXh2a9AbhNIpv9uSwdcYw_c?action=embedview" 
-            width="100%" 
-            height="100%" 
-            frameborder="0" 
-            scrolling="no">
-        </iframe>
-    </div>
+<div id="notice"></div>
 
+<section class="filters" aria-label="Filtros">
+<input id="q" type="search" placeholder="Buscar por palabra, proyecto o responsable" aria-label="Buscar">
+<select id="fEstado" aria-label="Estado"></select>
+<select id="fUM" aria-label="Unidad minera"></select>
+<select id="fEtapa" aria-label="Etapa de proyecto"></select>
+<select id="fArea" aria-label="Área"></select>
+<select id="fGP" aria-label="Gerente de proyecto"></select>
+<button id="clear" type="button">Limpiar</button>
+</section>
+<p class="count" id="count" aria-live="polite"></p>
+<section id="list"></section>
+</main>
+
+<footer><div class="wrap">Los datos se leen del archivo <b>lecciones.csv</b> de este repositorio.</div></footer>
+
+<script>
+/* ---- Datos de ejemplo (se usan solo si no existe lecciones.csv) ---- */
+const SAMPLE=[{fecha:"24/11/2026",num:"1905.10.0009-1000",estado:"Activo",um:"Quellaveco",nombre:"Servicio de Control De Calidad y Topografía de la Presa de Relaves Cortadora",gp:"Misael Alvarado",desc:"No se contempló la compra UPS",etapa:"Desarrollo",area:"CP",sucedio:"No se contempló la compra de UPS para el equipo de campo.",hizo:"Se mandó a cotizar después durante el desarrollo del proyecto.",debio:"Se debió preveer la compra en la propuesta inicial. Asimismo, se tiene que tener mapeado los UPS anteriores del equipo de campo y ver alternativas de mantenimiento de los UPS en campo o la compra si fuera posible."}];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+
+function parseCSV(t){
+  t=t.replace(/^\uFEFF/,"");
+  const first=t.split(/\r?\n/)[0];
+  const d=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?";":",";
+  const rows=[];let row=[],cur="",q=false;
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(q){ if(c=='"'){ if(t[i+1]=='"'){cur+='"';i++}else q=false } else cur+=c }
+    else if(c=='"') q=true;
+    else if(c==d){row.push(cur);cur=""}
+    else if(c=="\n"||c=="\r"){ if(c=="\r"&&t[i+1]=="\n")i++; row.push(cur);rows.push(row);row=[];cur="" }
+    else cur+=c;
+  }
+  if(cur!==""||row.length){row.push(cur);rows.push(row)}
+  return rows.filter(r=>r.some(x=>x.trim()!==""));
+}
+function keyOf(h){
+  const n=norm(h);
+  if(n.includes("nombre"))return"nombre";
+  if(/^n\s?(o|ro)?\s?proyecto/.test(n)||n.startsWith("n proyecto"))return"num";
+  if(n.includes("etapa"))return"etapa";
+  if(n.includes("sucedi"))return"sucedio";
+  if(n.includes("se hizo"))return"hizo";
+  if(n.includes("debio"))return"debio";
+  if(n.includes("descripcion"))return"desc";
+  return ["fecha","estado","um","gp","area"].includes(n)?n:null;
+}
+function toObjects(rows){
+  const keys=rows[0].map(keyOf);
+  return rows.slice(1).map(r=>{const o={};keys.forEach((k,i)=>{if(k)o[k]=(r[i]||"").trim()});return o});
+}
+const dkey=s=>{const m=/(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s||"");return m?+m[3]*1e4+ +m[2]*100+ +m[1]:0};
+
+let DATA=[];
+const F={estado:"",um:"",etapa:"",area:"",gp:""};
+const sel={estado:"fEstado",um:"fUM",etapa:"fEtapa",area:"fArea",gp:"fGP"};
+const lbl={estado:"Todos los estados",um:"Todas las UM",etapa:"Todas las etapas",area:"Todas las áreas",gp:"Todos los GP"};
+
+function uniq(k){return [...new Set(DATA.map(d=>d[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"))}
+function buildFilters(){
+  for(const k in sel){
+    $(sel[k]).innerHTML=`<option value="">${lbl[k]}</option>`+uniq(k).map(v=>`<option>${esc(v)}</option>`).join("");
+    $(sel[k]).onchange=e=>{F[k]=e.target.value;render()};
+  }
+}
+function count(k){const m={};DATA.forEach(d=>{const v=d[k]||"Sin dato";m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function bars(id,k){
+  const e=count(k).slice(0,8),max=Math.max(...e.map(x=>x[1]),1);
+  $(id).innerHTML=e.map(([n,c])=>`<div class="bar"><span title="${esc(n)}">${esc(n)}</span><i style="width:${c/max*100}%"></i><em>${c}</em></div>`).join("");
+}
+function kpis(){
+  const n=k=>new Set(DATA.map(d=>d[k]).filter(Boolean)).size;
+  const act=DATA.filter(d=>norm(d.estado)==="activo").length;
+  const items=[[DATA.length,"lecciones registradas"],[act,"de proyectos activos"],[n("num"),"proyectos"],[n("um"),"unidades mineras"],[n("area"),"áreas"]];
+  $("kpis").innerHTML=items.map(([v,t])=>`<div class="kpi"><b>${v}</b><span>${t}</span></div>`).join("");
+}
+function card(d){
+  const inac=norm(d.estado)&&norm(d.estado)!=="activo"?" inac":"";
+  const tags=[d.estado&&`<span class="tag">${esc(d.estado)}</span>`,d.um&&`<span class="tag o">${esc(d.um)}</span>`,d.etapa&&`<span class="tag g">${esc(d.etapa)}</span>`,d.area&&`<span class="tag g">Área ${esc(d.area)}</span>`].filter(Boolean).join("");
+  const meta=[d.fecha,d.num,d.gp&&"GP: "+d.gp].filter(Boolean).map(esc).join(" · ");
+  return `<article class="card${inac}">
+  <div class="top">${tags}<span>${meta}</span></div>
+  <h3>${esc(d.desc||"Sin descripción")}</h3>
+  <div class="proj">${esc(d.nombre)}</div>
+  <div class="cols">
+   <div class="col s"><h4>Qué sucedió</h4>${esc(d.sucedio)||"—"}</div>
+   <div class="col h"><h4>Qué se hizo</h4>${esc(d.hizo)||"—"}</div>
+   <div class="col d"><h4>Qué se debió hacer</h4>${esc(d.debio)||"—"}</div>
+  </div></article>`;
+}
+function render(){
+  const q=norm($("q").value);
+  const r=DATA.filter(d=>{
+    for(const k in F) if(F[k]&&d[k]!==F[k])return false;
+    return !q||norm(Object.values(d).join(" ")).includes(q);
+  }).sort((a,b)=>dkey(b.fecha)-dkey(a.fecha));
+  $("count").textContent=r.length===1?"1 lección":r.length+" lecciones";
+  $("list").innerHTML=r.length?r.map(card).join(""):`<div class="empty">No hay lecciones con estos filtros. Prueba con otra palabra o pulsa Limpiar.</div>`;
+}
+$("q").oninput=render;
+$("clear").onclick=()=>{$("q").value="";for(const k in F){F[k]="";$(sel[k]).value=""}render()};
+
+function start(){kpis();bars("chArea","area");bars("chUM","um");buildFilters();render()}
+fetch("lecciones.csv",{cache:"no-store"})
+ .then(r=>{if(!r.ok)throw 0;return r.text()})
+ .then(t=>{DATA=toObjects(parseCSV(t));if(!DATA.length)throw 0;start()})
+ .catch(()=>{DATA=SAMPLE;$("notice").innerHTML='<div class="notice">Mostrando datos de ejemplo. Sube el archivo <b>lecciones.csv</b> al repositorio para ver tus lecciones reales.</div>';start()});
+</script>
 </body>
 </html>
